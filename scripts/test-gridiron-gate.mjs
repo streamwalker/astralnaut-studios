@@ -114,8 +114,8 @@ test('comic ciphertext integrity is enforced',async()=>{
  const r=await serveComics(new Request('https://studio.example'+COMICS_ENDPOINT,{headers:{authorization:'Bearer test-token'}}),f.env,config,f.fetcher);assert.equal(r.status,503);
 });
 test('all private comic assets and the API dispatcher are packaged',async()=>{
- const manifest=JSON.parse(await readFile('private-content/gridiron-zero/comics-v50/manifest.json','utf8'));
- assert.deepEqual(manifest.counts,{total:812,current:405,earlier:407});assert.equal(manifest.files.length,813);
- for(const f of manifest.files)assert.deepEqual(await readFile('.output/public'+COMICS_ASSET_ROOT+'/'+f.name),await readFile('private-content/gridiron-zero/comics-v50/'+f.name));
+ const manifest=JSON.parse(await readFile('private-content/gridiron-zero/comics-v51/manifest.json','utf8'));
+ assert.deepEqual(manifest.counts,{total:815,current:408,earlier:407});assert.equal(manifest.files.length,816);
+ for(const f of manifest.files)assert.deepEqual(await readFile('.output/public'+COMICS_ASSET_ROOT+'/'+f.name),await readFile('private-content/gridiron-zero/comics-v51/'+f.name));
  const entry=await readFile('.output/server/gridiron-entry.mjs','utf8');assert.match(entry,/serveComics/);assert.match(entry,/startsWith\(COMICS_ENDPOINT/);
 });
