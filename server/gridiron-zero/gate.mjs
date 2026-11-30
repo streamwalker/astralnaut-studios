@@ -1,6 +1,6 @@
 // Private content is decrypted only after Supabase verifies the session AND admin role.
 export const LIBRARY_ENDPOINT = "/api/admin/gridiron-zero/library";
-export const LIBRARY_PARTS = ["/assets/gridiron-zero/library-v13-part-1.enc", "/assets/gridiron-zero/library-v13-part-2.enc"];
+export const LIBRARY_PARTS = ["/assets/gridiron-zero/library-v14-part-1.enc", "/assets/gridiron-zero/library-v14-part-2.enc"];
 export const COMICS_ENDPOINT = "/api/admin/gridiron-zero/comics";
 export const COMICS_ASSET_ROOT = "/assets/gridiron-zero/comics-v52";
 const PRIVATE_HEADERS = {
