@@ -7,9 +7,9 @@ if (!config.assets?.binding || config.assets.binding !== 'ASSETS') throw new Err
 const manifest = JSON.parse(await readFile('private-content/gridiron-zero/manifest.json', 'utf8'));
 const { createHash } = await import('node:crypto');
 await mkdir('.output/public/assets/gridiron-zero', { recursive: true });
-if (manifest.version !== 14 || manifest.files.length !== 2) throw new Error('Unexpected private library version');
+if (manifest.version !== 15 || manifest.files.length !== 2) throw new Error('Unexpected private library version');
 for (const [index, part] of manifest.files.entries()) {
-  if (part.name !== `library-v14-part-${index + 1}.enc`) throw new Error('Unexpected library part');
+  if (part.name !== `library-v15-part-${index + 1}.enc`) throw new Error('Unexpected library part');
   const bytes = await readFile('private-content/gridiron-zero/' + part.name);
   if (createHash('sha256').update(bytes).digest('hex') !== part.sha256 ||
       bytes.length !== part.bytes || bytes.length > 25 * 1024 * 1024) throw new Error('Invalid library part');
@@ -28,11 +28,11 @@ config.assets.run_worker_first = previous === true ? true : [...new Set([...(Arr
 await writeFile(configPath, JSON.stringify(config, null, 2) + '\n');
 console.log(`Packaged encrypted Gridiron Zero library (${manifest.encryptedBytes} bytes); admin API gate enabled.`);
 
-const comicManifest = JSON.parse(await readFile('private-content/gridiron-zero/comics-v52/manifest.json','utf8'));
-await mkdir('.output/public/assets/gridiron-zero/comics-v52',{recursive:true});
+const comicManifest = JSON.parse(await readFile('private-content/gridiron-zero/comics-v53/manifest.json','utf8'));
+await mkdir('.output/public/assets/gridiron-zero/comics-v53',{recursive:true});
 for(const file of comicManifest.files){
- const bytes=await readFile('private-content/gridiron-zero/comics-v52/'+file.name);
+ const bytes=await readFile('private-content/gridiron-zero/comics-v53/'+file.name);
  if(createHash('sha256').update(bytes).digest('hex')!==file.sha256 || bytes.length!==file.bytes || bytes.length>25*1024*1024)throw new Error('Invalid encrypted comic asset');
- await copyFile('private-content/gridiron-zero/comics-v52/'+file.name,'.output/public/assets/gridiron-zero/comics-v52/'+file.name);
+ await copyFile('private-content/gridiron-zero/comics-v53/'+file.name,'.output/public/assets/gridiron-zero/comics-v53/'+file.name);
 }
 console.log('Packaged '+comicManifest.counts.total+' private comic pages; no plaintext art included.');

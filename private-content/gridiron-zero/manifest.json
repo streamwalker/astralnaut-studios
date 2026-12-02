@@ -1,22 +1,22 @@
 {
-  "version": 14,
-  "edition": "2026-11-30",
+  "version": 15,
+  "edition": "2026-12-02",
   "format": "UTF-8 HTML in ordered, independently AES-256-GCM authenticated gzip parts",
   "keyBinding": "GRIDIRON_LIBRARY_KEY_V13",
   "files": [
     {
-      "name": "library-v14-part-1.enc",
-      "sha256": "a1f83cab2400ccf5208a04ce67d8a8e05d270a05b047068622dc551693fe4330",
-      "bytes": 20510417
+      "name": "library-v15-part-1.enc",
+      "sha256": "6d66d0ff0078c18700b7811caf8125db0d89f33c9f976fc7ace9e8384c6c97ac",
+      "bytes": 20523375
     },
     {
-      "name": "library-v14-part-2.enc",
-      "sha256": "aa585b006db10812f4f23dc86228c79cecc20ab144a813dde7151a222e3e6638",
-      "bytes": 20448901
+      "name": "library-v15-part-2.enc",
+      "sha256": "5a6292bf458eb03d11a87abc19d3b0c8a631ad5696551debb309ab6a586f8f84",
+      "bytes": 20462138
     }
   ],
-  "htmlSha256": "88701720d855371bbd370cc897291eebb39a354687d823250154634350aede34",
-  "sourceSha256": "2fe4073baf139c56050bc19b9d77194076cfd03cee07640aacd46a3269d82bbf",
-  "htmlBytes": 54899802,
-  "encryptedBytes": 40959318
+  "htmlSha256": "deadc0a927241919fa88bf5c99f8bc5c761a97c628166b0b89710b418434d3b5",
+  "sourceSha256": "9707abee4ca105dffe6e8a4ec932b7aa684c856b4d7981186ea3638775ecf2a4",
+  "htmlBytes": 54934784,
+  "encryptedBytes": 40985513
 }
