@@ -12,7 +12,7 @@ import coaLogo from "@/assets/children-of-aquarius-logo-clean.png";
 import daLogo from "@/assets/darker-ages-logo-clean.png";
 import coaCover from "@/assets/coa-issue-1-cover.png";
 
-type CTA = { label: string; to: string; params?: Record<string, string> };
+type CTA = { label: string; to: string; params?: Record<string, string>; external?: boolean };
 
 interface HeroSlot {
   id: string;
@@ -46,8 +46,8 @@ const HERO_SLOTS: HeroSlot[] = [
       "The world before our world began. Meet the heroes of old who paved the way for our world today. The First Act is Free.",
     primary: {
       label: "Read the first act free",
-      to: "/reader/$series/$issue",
-      params: { series: "battlefield-atlantis", issue: "1" },
+      to: "https://realworldcomics.com/battlefield-atlantis/",
+      external: true,
     },
     secondary: { label: "See the series", to: "/battlefield-atlantis" },
     // undefined when VITE_HERO_VIDEO_URL is unset — the poster still is used instead.
@@ -532,6 +532,13 @@ function CtaButton({
       </span>
     </>
   );
+  if (cta.external) {
+    return (
+      <a href={cta.to} className={className} onClick={onClick}>
+        {children}
+      </a>
+    );
+  }
   if (cta.params) {
     return (
       <Link

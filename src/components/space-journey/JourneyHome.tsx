@@ -87,13 +87,12 @@ export function JourneyHome() {
               {copy["home.hero.title"] ?? "The next page only drops here."}
             </p>
             <div className="flight-actions">
-              <Link
-                to="/reader/$series/$issue"
-                params={{ series: "battlefield-atlantis", issue: "1" }}
+              <a
+                href="https://realworldcomics.com/battlefield-atlantis/"
                 className="space-button"
               >
                 Read the first act free <span aria-hidden>↗</span>
-              </Link>
+              </a>
               <a href="#slate" className="space-text-link">
                 Explore the slate <span aria-hidden>→</span>
               </a>
@@ -261,13 +260,12 @@ export function JourneyHome() {
             <p className="invitation-line">Issue #1 is live. Read free.</p>
             <p>Read the first act free — no card required. Subscribe when you're hooked.</p>
             <div className="flight-actions">
-              <Link
-                to="/reader/$series/$issue"
-                params={{ series: "battlefield-atlantis", issue: "1" }}
+              <a
+                href="https://realworldcomics.com/battlefield-atlantis/"
                 className="space-button"
               >
                 Read the first act free <span aria-hidden>↗</span>
-              </Link>
+              </a>
               <Link to="/pricing" className="space-text-link">
                 See all plans <span aria-hidden>↗</span>
               </Link>
